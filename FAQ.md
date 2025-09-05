@@ -8,7 +8,7 @@ Luau is an embeddable programming language, but this fork rewrites the old execu
  A: 🟩 **Q: Can I run this in a website?** Yes.<br>
  A: 🟩 **Q: Can I run this in NodeJS?** Yes.<br>
  A: 🟩 **Q: Can I run this in TypeScript?** Yes.<br>
- A: 🟩 **Q: How does performance compare to native Luau?** WASM statistically is around 10% slower due to overhead compared to running the same benchmark on Luau. WASM is still getting 40M+ operations a second, so it isn't that bad.<br>
+ A: 🟩 **Q: How does performance compare to native Luau?** WASM statistically is around 10% slower due to overhead compared to running the same benchmark on Luau. WASM is still getting 40M+ operations a second on an average laptop, so it isn't that bad.<br>
  A: 🟩 **Q: Can I catch Lua errors in JS?** Yes. You can use try catch statements. <br>
  A: 🟩 **Q: Is it safe to run untrusted Lua/Luau code in here?** Yes. Be careful and follow the basic security principles outlined in the [security](Security) page to be safe.<br>
  A: 🟩 **Q: How do I load a string as a script?** Read the [API page](API) and follow the instructions.<br>
