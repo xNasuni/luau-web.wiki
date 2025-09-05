@@ -8,6 +8,8 @@ Luau is an embeddable programming language, but this fork rewrites the old execu
 Like normal Lua, you have *around* **20,000** stack frames (Calling from Lua to Lua, i.e. recursively).<br>
 Like normal Lua, you have *around* **200** cross boundary stack frames (Calling from Lua to C/JS, i.e. recursively).<br>
 
+Lua and Luau execution is single threaded which means you can not trivially create a `wait` solution without changing the runtime significantly to support multi context execution as well as swaps, coroutines, atomic values, and more for it to work normally and safe.
+
 It should be unlocked to these amounts out of the box, but if you are not able to do recursive functions that go deep, it might be your runtime stack size. You can try to run your code with this optional parameter to see if it helps:
 ```ini
 node --stack-size=4096 index.js
