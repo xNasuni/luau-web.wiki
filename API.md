@@ -1,0 +1,35 @@
+# Luau Web API
+<img src="https://github.com/user-attachments/assets/03cafe78-9430-4eec-a618-85e828812e0f" align="right" width="160px">
+
+Luau is an embeddable programming language, but this fork rewrites the old execution API allowing you to provide a custom environment for the script that is executed, as well as interop allowing JS to call functions from Lua, and Lua to call functions from JS.
+
+---
+
+The main class that you will use is `LuauState`. The first argument is a JS object of the globals you wish to add. It will create a Luau State internally for you.
+
+>[!NOTE]
+> This is a one time operation and currently you can not modify the globals at runtime, however, you can modify values inside of a global value (reference object) you create.
+
+```ts
+class LuauState(LuauEnv);
+LuauState.loadstring(source: string, chunkName: string, throwOnCompilationError: boolean);
+```
+
+> Typescript Example
+```ts
+import { LuauState, InternalLuauWasmModule, LuauTable } from "luau-web"
+
+InternalLuauWasmModule.onRuntimeInitialized = () => {
+	const state = new LuauState({
+		example: function (luaTable: LuauTable) {
+			return [luaTable.somethingelse, luaTable.get('something')]
+		}
+	});
+
+	const func = state.loadstring(`
+local one, two = example({something = 5, somethingelse = 10})
+print(one, two)
+`, "index.ts", true);
+	func()
+};
+```
