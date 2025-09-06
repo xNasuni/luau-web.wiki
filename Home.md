@@ -15,4 +15,4 @@ Luau is an embeddable programming language, but this fork rewrites the old execu
 [Frequently Asked Questions](FAQ)
 
 If you need help, please feel free to open a discussion in the [Discussions](https://github.com/xNasuni/luau-web/discussions) and ask for help or DM me on Discord or join my Discord server to make a ticket.<br>
-If you have issues with Crossfabric, please open an issue in [Issues](https://github.com/xNasuni/luau-web/issues) and explain what's wrong.
+If you have issues with Luau Web, please open an issue in [Issues](https://github.com/xNasuni/luau-web/issues) and explain what's wrong.
