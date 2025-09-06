@@ -15,6 +15,9 @@ class LuauState(LuauEnv);
 LuauState.loadstring(source: string, chunkName: string, throwOnCompilationError: boolean);
 ```
 
+>[!IMPORTANT]
+>Remember that Luau functions can return tuples, for glue reasons you must return a single value or if you need to return multiple values you must pass an array. Calling Luau functions will yield an array of values (0-indexed).
+
 > Typescript Example
 ```ts
 import { LuauState, InternalLuauWasmModule, LuauTable } from "luau-web"
