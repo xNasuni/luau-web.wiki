@@ -15,6 +15,11 @@ class LuauState(LuauEnv);
 LuauState.loadstring(source: string, chunkName: string, throwOnCompilationError: boolean);
 ```
 
+`loadstring` will return a function that runs the code if it compiled correctly. The arguments of the function will be passed on to the functions varargs operator `...`.
+`loadstring` will return a string if it failed to compile, if throwOnCompilationError is set to true, it will throw an error you can catch instead.
+
+This means you can print it to console for debugging or feedback when loading code.
+
 >[!IMPORTANT]
 >Remember that Luau functions can return tuples, for glue reasons you must return a single value or if you need to return multiple values you must pass an array. Calling Luau functions will yield an array of values (0-indexed).
 
