@@ -5,14 +5,15 @@ Luau is an embeddable programming language, this fork rewrites the WASM executio
 
 ---
 
-The main class that you will use is `LuauState`. The first argument is a JS object of the globals you wish to add. It will create a Luau State internally for you.
+The main class that you will use is `LuauState`. The first argument is a JS object of the globals you wish to add. It will create a Luau State internally for you. All global objects will be immutable by default. Wrap them with the `Mutable` transformer to allow the Luau runtime to modify the objects.
 
 >[!NOTE]
 > This is a one time operation and currently you can not modify the globals at runtime, however, you can modify values inside of a global value (reference object) you create.
 
 ```ts
-class LuauState(LuauEnv);
-LuauState.loadstring(source: string, chunkName: string, throwOnCompilationError: boolean);
+Mutable(object: object: object | Map<any, any>);
+class LuauState(env?: LuauEnv);
+LuauState.loadstring(source: string, chunkName?: string, throwOnCompilationError?: boolean);
 ```
 
 `loadstring` will return a function that runs the code if it compiled correctly. The arguments of the function will be passed on to the functions varargs operator `...`.
@@ -28,16 +29,21 @@ This means you can print it to console for debugging or feedback when loading co
 import { LuauState, InternalLuauWasmModule, LuauTable } from "luau-web"
 
 InternalLuauWasmModule.onRuntimeInitialized = () => {
+	const luadata = Mutable({ });
+
 	const state = new LuauState({
 		example: function (luaTable: LuauTable) {
 			return [luaTable.somethingelse, luaTable.get('something')]
-		}
+		},
+		luadata: luadata
 	});
 
 	const func = state.loadstring(`
 local one, two = example({something = 5, somethingelse = 10})
 print(one, two)
+luadata.output = "hi"
 `, "index.ts", true);
-	func()
+	func();
+	console.log(luadata.output);
 };
 ```
