@@ -26,12 +26,12 @@ This means you can print it to console for debugging or feedback when loading co
 
 > Typescript Example
 ```ts
-import { LuauState, InternalLuauWasmModule, LuauTable } from "luau-web"
+import { LuauState, LuauTable, Mutable } from "luau-web"
 
-InternalLuauWasmModule.onRuntimeInitialized = () => {
-	const luadata = Mutable({ });
+(async () => {
+	const luadata = Mutable({});
 
-	const state = new LuauState({
+	const state = await LuauState.createAsync({
 		example: function (luaTable: LuauTable) {
 			return [luaTable.somethingelse, luaTable.get('something')]
 		},
@@ -44,6 +44,6 @@ print(one, two)
 luadata.output = "hi"
 `, "index.ts", true);
 	func();
-	console.log(luadata.output);
-};
+	console.log(luadata.get("output"));
+})();
 ```
