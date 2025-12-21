@@ -5,14 +5,15 @@ Luau is an embeddable programming language, this fork rewrites the WASM executio
 
 ---
 
-The main class that you will use is `LuauState`. The first argument is a JS object of the globals you wish to add. It will create a Luau State internally for you. All global objects will be immutable by default. Wrap them with the `Mutable` transformer to allow the Luau runtime to modify the objects.
+The main class that you will use is `LuauState`. The first argument is a **one-time-use** JS object of the globals you wish to add. It will create a Luau State internally for you. All global objects will be immutable by default. Wrap them with the `Mutable` transformer to allow the Luau runtime to modify the objects.
 
 >[!NOTE]
-> This is a one time operation and currently you can not modify the globals at runtime, however, you can modify values inside of a global value (reference object) you create.
+> You can access the environment using the `env` property of the state. This includes globals such as `table` and `buffer` and **can not** be modified by the code.<br>
+> You can access the global environment containing the globals of the code that is run using the `global` property of the `env` property. This contains only code-controlled global variables and functions.
 
 ```ts
 Mutable(object: object: object | Map<any, any>);
-class LuauState(env?: LuauEnv);
+class LuauState(initialEnv?: LuauEnv);
 LuauState.loadstring(source: string, chunkName?: string, throwOnCompilationError?: boolean);
 
 LuauTable.get(key: any): any;
@@ -22,9 +23,9 @@ LuauTable.set(key: any, value: any, bypassReadonly?: boolean): boolean;
 `loadstring` will return a function that runs the code if it compiled correctly. The arguments of the function will be passed on to the functions varargs operator `...`.
 `loadstring` will return a string if it failed to compile, if throwOnCompilationError is set to true, it will throw an error you can catch instead.
 
-`LuauTable.set` will return true if it has written successfully, otherwise it will return false to indicate the table is readonly.
-
 This means you can print it to console for debugging or feedback when loading code.
+
+`LuauTable.set` will return true if it has written successfully, otherwise it will return false to indicate the table is readonly.
 
 >[!IMPORTANT]
 >Remember that Luau functions can return tuples, for glue reasons you must return a single value or if you need to return multiple values you must pass an array. Calling Luau functions will yield an array of values (0-indexed).
