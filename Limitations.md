@@ -15,4 +15,5 @@ It should be unlocked to these amounts out of the box, but if you are not able t
 node --stack-size=4096 index.js
 ```
 
-Currently, you can only interact with Lua `Functions` and Lua `Tables` reference types. Values that are received from the Luau runtime like `buffers`, `vectors`, `userdata`, and etc are not supported at the moment and are only treated as references. They will in the future when they have dedicated APIs for them.
+You can interact with Lua `Functions` like a regular JavaScript function, and Lua `Tables` should use `.get` and `.set` as explained in [/API](https://github.com/xNasuni/luau-web/wiki/API).<br>
+You can interact with other primitives like `buffers` by using the buffer methods from the Luau environment while in JavaScript as explained in the [/API](https://github.com/xNasuni/luau-web/wiki/API).
