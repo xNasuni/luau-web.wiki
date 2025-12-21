@@ -14,10 +14,15 @@ The main class that you will use is `LuauState`. The first argument is a JS obje
 Mutable(object: object: object | Map<any, any>);
 class LuauState(env?: LuauEnv);
 LuauState.loadstring(source: string, chunkName?: string, throwOnCompilationError?: boolean);
+
+LuauTable.get(key: any): any;
+LuauTable.set(key: any, value: any, bypassReadonly?: boolean): boolean;
 ```
 
 `loadstring` will return a function that runs the code if it compiled correctly. The arguments of the function will be passed on to the functions varargs operator `...`.
 `loadstring` will return a string if it failed to compile, if throwOnCompilationError is set to true, it will throw an error you can catch instead.
+
+`LuauTable.set` will return true if it has written successfully, otherwise it will return false to indicate the table is readonly.
 
 This means you can print it to console for debugging or feedback when loading code.
 
