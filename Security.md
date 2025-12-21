@@ -16,5 +16,5 @@ Out of the box, the runtime is already based on Luau with minimal changes, it's 
 - [x] Untrusted user input should never go directly into an `eval` or `loadstring` operation.
 - [x] Untrusted user input should always be sanitized before being used in risk sensitive operations.
 - [x] Untrusted user input should be type checked to minimize the risk of type confusion.
-- [x] Limit the functions and objects you expose from JS to the Luau runtime, don't expose unnecessary methods that create attack vectors and entry points for malicious code.
+- [x] Limit the functions and objects you expose from JS to the Luau runtime, don't expose unnecessary methods that create attack vectors and entry points for malicious code. **This includes objects like `process` or methods like `require`.**
 - [x] Keep Luau Web up to date to benefit from security fixes if something in the Base API is found to be vulnerable.
