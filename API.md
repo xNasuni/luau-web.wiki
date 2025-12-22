@@ -17,8 +17,8 @@ The main class that you will use is `LuauState`. The first argument is a **one-t
 ```
 
 >[!NOTE]
-> You can access the environment using the `env` property of the state. This includes globals such as `table` and `buffer` and **can not** be modified by the code.<br>
-> You can access the global environment containing the globals of the code that is run using the `global` property of the `env` property. This contains only code-controlled global variables and functions.
+> You can access the environment using the `env` property of the state. This includes globals such as `table` and `buffer` and **can not** be modified by the Luau runtime.<br>
+> You can access the global environment containing the globals of the code that is run using the `global` property of the `env` property. This contains only Luau runtime controlled global variables and functions.
 
 ```ts
 Mutable(object: object: object | Map<any, any>);
