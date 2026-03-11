@@ -34,7 +34,7 @@ LuauTable.set(key: any, value: any, bypassReadonly?: boolean): boolean;
 
 This means you can print it to console for debugging or feedback when loading code.
 
-`LuauTable.set` will return true if it has written successfully, otherwise it will return false to indicate the table is readonly.
+If [readonly exceptions](https://github.com/xNasuni/luau-web/wiki/Options) are turned off, `LuauTable.set` will return true if it has written successfully, otherwise it will return false to indicate the table is readonly.
 
 >[!IMPORTANT]
 >Remember that Luau functions can return tuples, for glue reasons you must return a single value or if you need to return multiple values you must pass an array. Calling Luau functions will yield an array of values (0-indexed).
