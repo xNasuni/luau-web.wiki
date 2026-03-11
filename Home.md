@@ -11,6 +11,9 @@ Luau is an embeddable programming language, this fork rewrites the WASM executio
 ### Pages
 [Luau Web API](API)<br>
 [Luau Web Limitations](Limitations)<br>
+[Luau Web Options](Options)<br>
+[Luau Web Tools](Tools)<br>
+[Luau Web Multithreading](Multithreading)<br>
 [Runtime Security](Security)<br>
 [Frequently Asked Questions](FAQ)
 
