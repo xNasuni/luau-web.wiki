@@ -5,7 +5,7 @@ Luau is an embeddable programming language, this fork rewrites the WASM executio
 
 ---
 
-The main class that you will use is `LuauState`. The first argument is a **one-time-use** JS object of the globals you wish to add. It will create a Luau State internally for you. All global objects will be immutable by default. Wrap them with the `Mutable` transformer to allow the Luau runtime to modify the objects.
+The main class that you will use is `LuauState`. The first argument is a **one-time-use** JS object of the globals you wish to add. It will create a Luau State internally for you. All global objects will be immutable by default. Wrap them with the `Mutable` transformer to allow the Luau runtime to modify the objects. You can also use the `.set` function of the `.env` property to change them at runtime.
 
 >[!CAUTION]
 > By default, certain values that are risky will be blocked from being sent to the Luau runtime. If you are sure you won't be running any unsanitized user input and need to use things like `process` or `Function` constructors, you can remove the blocks by clearing the security transmit list:
