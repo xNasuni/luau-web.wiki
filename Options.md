@@ -12,7 +12,7 @@ Luau is an embeddable programming language, this fork rewrites the WASM executio
 > ```
 
 > ### `LUA_NONSTRICT_READONLY`
-> When this setting is on, the return value of `set` to a readonly table will return a boolean of whether it was written or not, otherwise it will cause an exception that can be caught.
+> When this setting is on, the return value of `set` to a readonly table will return a boolean of whether it was written or not, otherwise it will throw an exception that can be caught.
 > ```js
 > InternalLuauWasmModule.options.set("LUA_NONSTRICT_READONLY", false)
 > // if you want `!set()`, or if you want to `try{ set() } catch{}`
