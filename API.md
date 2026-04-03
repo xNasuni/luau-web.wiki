@@ -58,7 +58,7 @@ local one, two = example({something = 5, somethingelse = 10})
 print(one, two)
 luadata.output = "hi"
 `, "index.ts", true);
-	func();
+	await func();
 	console.log(luadata.get("output"));
 })();
 ```
