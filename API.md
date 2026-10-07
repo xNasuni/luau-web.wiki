@@ -21,8 +21,11 @@ The main class that you will use is `LuauState`. The first argument is a **one-t
 > You can access the global environment containing the globals of the code that is run using the `global` property of the `env` property. This contains only Luau runtime controlled global variables and functions.
 
 ```ts
-Mutable(object: object: object | Map<any, any>);
+Mutable(object: object | Map<any, any>); // this transformer is needed for it to be mutable for Luau to be able to modify it
+Indexable(fn: Function); // this transformer is needed for js classes being indexable instead of only being functions (`Indexable(Uint8Array)` allows Luau to do `Uint8Array.BYTES_PER_ELEMENT` etc)
+
 class LuauState(initialEnv?: LuauEnv);
+static LuauState.createAsync(initialEnv?: LuauEnv): LuauState
 LuauState.loadstring(source: string, chunkName?: string, throwOnCompilationError?: boolean);
 
 LuauTable.get(key: any): any;
