@@ -9,6 +9,7 @@ Like normal Lua, you have *around* **20,000** stack frames (Calling from Lua to 
 Like normal Lua, you have *around* **200** cross boundary stack frames (Calling from Lua to C/JS, i.e. recursively).<br>
 
 Lua and Luau execution is single threaded by design, but this fork supports JSPI meaning you can have asynchronous functions allowing you to create a `wait` function, but you can not run multiple things from the same state concurrently and it leads to undefined behavior. You can not make multiple threads work normally without changing the runtime significantly to support multi context execution as well as swaps, coroutines, atomic values, and more for it to work normally and safe.
+
 You will have to make multiple Luau states for now, and you could even make your own simple threading by linking together multiple states with some JS functions and it could be somewhat stable, but I haven't experimented with this yet.
 
 It should be unlocked to these amounts out of the box, but if you are not able to do recursive functions that go deep, it might be your runtime stack size. You can try to run your code with this optional parameter to see if it helps:
