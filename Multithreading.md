@@ -12,7 +12,7 @@ Luau is an embeddable programming language, this fork rewrites the WASM executio
 > This does not mean you should run multiple Luau functions from the same state at once, even if it looks like it works. It is not supported and may blow up in your face later on, but you are free to experiment.
 
 > [!WARNING]
-> Multithreading requires `JSPI` which is currently only massively supported in Chrome and Chromium-based browsers. In unsupported environments like Node.js, Bun, Safari, Firefox, etc, execution is automatically serialized with a warning. Serialized means that two tasks that each wait 1 second will take 2 seconds total instead of 1
+> Multithreading requires `JSPI`, so you need to use a runtime that supports it; i.e. Node.JS 25+, Bun, or a recent browser. In unsupported environments like Node.JS 24, Safari, etc, execution is automatically serialized with a warning. Serialized means that two tasks that each wait 1 second will take 2 seconds total instead of 1
 
 Also remember that every time Luau calls a asynchronous JS function, it will automatically await it.
 
