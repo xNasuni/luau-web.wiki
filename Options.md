@@ -15,5 +15,11 @@ Luau is an embeddable programming language, this fork rewrites the WASM executio
 > When this setting is on, the return value of `set` to a readonly table will return a boolean of whether it was written or not, otherwise it will throw an exception that can be caught.
 > ```js
 > InternalLuauWasmModule.options.set("LUA_NONSTRICT_READONLY", false)
-> // if you want `!set()`, or if you want to `try{ set() } catch{}`
+> // if you want `if (!set()) { fail_condition }`, or if you want to `try{ set() } catch{ fail_condition }`
+> ```
+
+> ### `LUA_INTEROP_CORE_SILENCE_WARNINGS`
+> When this setting is on, any warning made by the luau-interop core will be silenced.
+> ```js
+> InternalLuauWasmModule.options.set("LUA_INTEROP_CORE_SILENCE_WARNINGS", true)
 > ```
