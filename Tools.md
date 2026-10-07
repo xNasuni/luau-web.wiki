@@ -30,18 +30,24 @@ Luau is an embeddable programming language, this fork rewrites the WASM executio
 
 > ### `setreadonly` sets the readonly property of "t" to "readonly"
 > ```typescript
-> state.env.setreadonly(t: LuauTable, readonly: boolean) => void
+> state.env.setreadonly(t: LuauMetatabled, readonly: boolean) => void
 > // equivalent: InternalLuauWasmModule._setreadonly(state, t[InternalLuauWasmModule.LUA_VALUE].ref, readonly)
 > ```
 
 > ### `getrawmetatable` gets the raw metatable of "t" bypassing `__metatable`, if it exists
 > ```typescript
-> state.env.getrawmetatable(t: LuauTable) => LuauTable | null
+> state.env.getrawmetatable(t: LuauMetatabled) => LuauTable | null
 > // equivalent: InternalLuauWasmModule._getrawmetatable(state, t[InternalLuauWasmModule.LUA_VALUE].ref)
 > ```
 
 > ### `setrawmetatable` sets the raw metatable of "t" to "mt" bypassing original `__metatable` protections if any, returning the new created metatable reference
 > ```typescript
-> state.env.setrawmetatable(t: LuauTable, mt: LuauTable) => LuauTable 
+> state.env.setrawmetatable(t: LuauMetatabled, mt: object) => LuauTable 
 > // equivalent: InternalLuauWasmModule._setrawmetatable(state, t[InternalLuauWasmModule.LUA_VALUE].ref, InternalLuauWasmModule._createLuaTable(state))
+> ```
+
+> ### `newuserdata` creates a new host userdata meant to be given a javascript metatable and given to the Luau runtime
+> ```typescript
+> state.env.newuserdata() => LuauUserdata
+> // equivalent: InternalLuauWasmModule._newuserdata(state)
 > ```
