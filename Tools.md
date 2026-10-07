@@ -46,7 +46,7 @@ Luau is an embeddable programming language, this fork rewrites the WASM executio
 > // equivalent: InternalLuauWasmModule._setrawmetatable(state, t[InternalLuauWasmModule.LUA_VALUE].ref, InternalLuauWasmModule._createLuaTable(state))
 > ```
 
-> ### `newuserdata` creates a new host userdata meant to be given a javascript metatable and given to the Luau runtime
+> ### `newuserdata` creates a new host userdata meant to be given a javascript metatable and sent to the Luau runtime
 > ```typescript
 > state.env.newuserdata() => LuauUserdata
 > // equivalent: InternalLuauWasmModule._newuserdata(state)
